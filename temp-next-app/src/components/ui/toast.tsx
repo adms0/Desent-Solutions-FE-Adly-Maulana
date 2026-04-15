@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 const ToastProvider = ({ children }: { children: React.ReactNode }) => {
   return <>{children}</>;
@@ -25,12 +25,16 @@ interface ToastProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
-  ({ className = "", variant = "default", open, onOpenChange, ...props }, ref) => {
+  (
+    { className = "", variant = "default", open, onOpenChange, ...props },
+    ref,
+  ) => {
     if (open === false) return null;
 
-    const variantClasses = variant === "destructive"
-      ? "destructive group border-red-500 bg-red-600 text-white"
-      : "border bg-white text-black dark:bg-zinc-950 dark:text-zinc-50 border-zinc-200 dark:border-zinc-800";
+    const variantClasses =
+      variant === "destructive"
+        ? "destructive group border-red-500 bg-red-600 text-white"
+        : "border bg-white text-black dark:bg-zinc-950 dark:text-zinc-50 border-zinc-200 dark:border-zinc-800";
 
     return (
       <div
@@ -39,7 +43,7 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
         {...props}
       />
     );
-  }
+  },
 );
 Toast.displayName = "Toast";
 
@@ -57,7 +61,9 @@ ToastAction.displayName = "ToastAction";
 
 const ToastClose = React.forwardRef<
   HTMLButtonElement,
-  React.ButtonHTMLAttributes<HTMLButtonElement> & { onOpenChange?: (open: boolean) => void }
+  React.ButtonHTMLAttributes<HTMLButtonElement> & {
+    onOpenChange?: (open: boolean) => void;
+  }
 >(({ className = "", onOpenChange, onClick, ...props }, ref) => (
   <button
     ref={ref}
@@ -70,7 +76,18 @@ const ToastClose = React.forwardRef<
     className={`absolute right-2 top-2 rounded-md p-1 opacity-0 transition-opacity focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600 ${className}`}
     {...props}
   >
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4"
+    >
       <line x1="18" y1="6" x2="6" y2="18"></line>
       <line x1="6" y1="6" x2="18" y2="18"></line>
     </svg>

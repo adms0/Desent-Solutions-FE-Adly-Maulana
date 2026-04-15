@@ -2,35 +2,36 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+First, install the dependencies:
+
+```bash
+npm install
+```
+
+Then, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the application in action.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Technical Write-Up
 
-## Learn More
+### Approach
+My goal was to design a robust, scalable, and visually engaging user experience. I structured the application using a modular architecture where the logic is decoupled from the UI via a central custom hook (`useWorkspace`). This allowed me to split the view into focused, testable components (e.g., `CategoryTabs`, `ProductCard`, `WorkspacePreview`, `CheckoutPanel`) while maintaining predictable state behavior across the application. I prioritized immediate visual feedback and responsive design to ensure a seamless experience on all devices.
 
-To learn more about Next.js, take a look at the following resources:
+### Tech Choices
+* **Next.js (React):** Chosen for its excellent out-of-the-box configuration, built-in optimization (like `next/image`), and powerful component architecture.
+* **Tailwind CSS:** Provided an highly efficient, utility-first approach to styling, enabling me to build a responsive and modern design system without relying on heavy external UI frameworks.
+* **Framer Motion:** Central to the user experience. By implementing layout transitions and micro-interactions, I elevated the application to feel premium and highly responsive to user inputs.
+* **Lucide React:** Selected for its clean, consistent, and lightweight SVG icons that integrate flawlessly with Tailwind CSS.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### What I'd Improve With More Time
+* **Backend Integration:** Replace the static dummy data (`src/data/products.ts`) with a robust backend service (e.g., Supabase or a custom Node/Express API) to manage dynamic inventory, pricing, and live availability.
+* **Advanced 3D Preview:** Instead of overlaying 2D images, I would integrate **Three.js** (via React Three Fiber) to allow users to fully rotate and interact with a 3D model of their custom workspace.
+* **Comprehensive Testing:** Implement a rigorous testing suite using **Jest** for unit testing custom hooks/components, and **Cypress** or **Playwright** for end-to-end (E2E) testing of the checkout flow.
+* **Accessibility (a11y) Polish:** Enhance keyboard navigation, ARIA attributes, and screen-recorder support to ensure the application is universally accessible to all people.
+* **State Persistence:** Leverage `localStorage` or session cookies so users don't lose their configured workspace if they accidentally refresh the browser.
